@@ -1,0 +1,16 @@
+/*
+!/.gitignore
+/AGENTS.md
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+!/server.py
+!/index.html
+!/config.example.json
+/.agents/
+!/assets/
+assets/*
+!/assets/readme/
+assets/readme/*
+!/assets/readme/demo-desktop.png
+!/assets/readme/demo-topo.png

@@ -1,0 +1,56 @@
+{
+  "studio": "Solo AI Studio",
+  "_说明": "路径相对配置文件。创建目录后放入 .md 和 PNG/JPEG/WebP。按 README 替换检查规则。",
+  "inbox": "inbox",
+  "gallery": "gallery",
+  "core": [
+    {
+      "name": "Chief of Staff",
+      "role": "统筹调度",
+      "process": "python3"
+    },
+    {
+      "name": "Architect",
+      "role": "服务架构",
+      "http": "http://127.0.0.1:8799/"
+    },
+    {
+      "name": "Designer",
+      "role": "视觉设计",
+      "schedule": "09:30",
+      "heartbeat": "design.done"
+    }
+  ],
+  "lanes": [
+    {
+      "name": "Video Factory",
+      "steps": [
+        "Script",
+        "Motion",
+        "Editing"
+      ]
+    },
+    {
+      "name": "Content Line",
+      "steps": [
+        "Topics",
+        "Writing",
+        "Review"
+      ]
+    },
+    {
+      "name": "Research & Evolution",
+      "steps": [
+        "Signals",
+        "Analysis",
+        "Synthesis"
+      ]
+    }
+  ],
+  "hub": "Artifact Hub",
+  "support": [
+    "Scheduler",
+    "Local Storage",
+    "Media Library"
+  ]
+}
