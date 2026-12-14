@@ -2,6 +2,12 @@
 
 一个人管理多条 AI 产线时，用一张本地拓扑图查看节点状态、评审文稿、预览成品。先看下方演示，再用一条命令试着处理第一份稿件。
 
+> **单用户 · 演示副本 · 非实时**：本项目是独立的本地演示副本，不连接生产工作室。Demo 使用模拟数据；接入自有配置后，状态仅在打开页面、手动刷新或审批成功时更新。
+
+底座开源免费，调教好的数字员工付费上岗。这个开源项目提供本地查看与人工评审的基础能力；面向具体业务的数字员工调教与交付属于另行提供的付费服务，开源版不会自动派遣员工。
+
+由 **Zack说AI** 维护，更多实践与服务见 [coderfather.com](https://coderfather.com/)。
+
 ## 1 · 你能得到什么
 
 | 场景 | 输入或操作 | 结果 |
@@ -43,10 +49,10 @@
 在项目根目录使用带标准库的 Python 3.9+ 和现代浏览器。无需安装依赖。
 
 ```sh
-python3 server.py --demo
+python3 server.py --demo --port 18879
 ```
 
-打开 http://127.0.0.1:8790/ ，确认顶部显示 DEMO。点击第一张稿件标题，按 Esc 返回，再点 Accept。**待评审从 4 变成 3** 即成功。重启 Demo 恢复四份稿件。端口已占用时加 `--port 18879`，按终端打印的地址访问。
+打开 http://127.0.0.1:18879/ ，确认顶部显示 DEMO。点击第一张稿件标题，按 Esc 返回，再点 Accept。**待评审从 4 变成 3** 即成功。重启 Demo 恢复四份稿件。18879 仅为测试端口；若已占用，请用 `--port` 指定自己的空闲测试端口，按终端打印的地址访问。
 
 ### 接入自己的工作室
 
@@ -58,7 +64,7 @@ mkdir -p inbox gallery
 python3 server.py --config config.json --port 18879
 ```
 
-编辑 config.json 后重启。studio 是标题，core 是核心角色，lanes 每行填 name 和非空 steps，hub 为汇总节点名，support 为协同标签。建议沿用三角色、三行、每行三步的布局。按上表替换示例进程、地址和时间，示例服务和标记文件须自行提供。
+编辑 config.json 后重启。studio 是标题，core 是核心角色，lanes 每行填 name 和非空 steps，hub 为汇总节点名，support 为协同标签。建议沿用三角色、三行、每行三步的布局。按上表替换示例进程、地址和时间；示例 HTTP 地址的 18879 仅为测试端口，请改成自己的健康检查端口，示例服务和标记文件须自行提供。
 
 inbox、gallery 与 heartbeat 相对配置文件所在目录解析。放入 UTF-8 的 .md 和 PNG、JPEG 或 WebP 文件，点刷新。Accept 移入 inbox/accept，Archive（驳回）移入 inbox/archive。目标同名或稿件内容变化会拒绝操作，保留原文件。
 
@@ -75,4 +81,4 @@ server.py 负责本地接口和检查，index.html 负责界面与动画，confi
 
 欢迎提供最小复现、系统版本和脱敏截图，或提交聚焦单个问题的补丁。安全问题请先通过 [X](https://x.com/zack6116) 私下联系，勿公开真实配置或文稿。
 
-个人微信 zack6116 · 公众号 Zack说AI · [个人网站](https://coderfather.com)
+个人微信 zack6116 · 公众号 Zack说AI · [个人网站](https://coderfather.com/)

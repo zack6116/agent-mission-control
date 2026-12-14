@@ -1,6 +1,6 @@
 {
   "studio": "Solo AI Studio",
-  "_说明": "路径相对配置文件。创建目录后放入 .md 和 PNG/JPEG/WebP。按 README 替换检查规则。",
+  "_说明": "路径相对配置文件。创建目录后放入 .md 和 PNG/JPEG/WebP。按 README 替换检查规则；18879 仅为测试端口，请自行填写健康检查端口。",
   "inbox": "inbox",
   "gallery": "gallery",
   "core": [
@@ -12,7 +12,7 @@
     {
       "name": "Architect",
       "role": "服务架构",
-      "http": "http://127.0.0.1:8799/"
+      "http": "http://127.0.0.1:18879/"
     },
     {
       "name": "Designer",
