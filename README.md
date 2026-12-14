@@ -63,13 +63,13 @@ cp -n config.example.json config.json
 mkdir -p inbox gallery
 ```
 
-**先填独立被测服务地址再启动**：编辑 config.json，将 Architect 的示例 HTTP 地址替换为自有独立服务的无副作用健康检查地址。示例中的 18880 仅为测试端口，不是可直接使用的被测地址；被测服务的端口必须与下面总控台的监听端口不同，否则会把总控台自身首页的 200 响应误判为服务在线。
+**先填独立被测服务地址再启动**：编辑 config.json，将 Architect 的示例 HTTP 地址替换为自有独立服务的无副作用健康检查地址。示例中的 18881 仅为测试目标端口，不是可直接使用的被测地址；被测服务的端口必须与下面总控台的监听端口（18880）不同，否则会把总控台自身首页的 200 响应误判为服务在线。
 
 ```sh
 python3 server.py --config config.json --port 18880
 ```
 
-后续修改 config.json 后需重启。studio 是标题，core 是核心角色，lanes 每行填 name 和非空 steps，hub 为汇总节点名，support 为协同标签。建议沿用三角色、三行、每行三步的布局。按上表替换示例进程、地址和时间；示例 HTTP 地址的 18880 仅为测试端口，启动前必须替换为自有的独立被测服务地址，示例服务和标记文件须自行提供。
+后续修改 config.json 后需重启。studio 是标题，core 是核心角色，lanes 每行填 name 和非空 steps，hub 为汇总节点名，support 为协同标签。建议沿用三角色、三行、每行三步的布局。按上表替换示例进程、地址和时间；示例 HTTP 地址的 18881 仅为测试目标端口，启动前必须替换为自有的独立被测服务地址，示例服务和标记文件须自行提供。
 
 inbox、gallery 与 heartbeat 相对配置文件所在目录解析。放入 UTF-8 的 .md 和 PNG、JPEG 或 WebP 文件，点刷新。Accept 移入 inbox/accept，Archive（驳回）移入 inbox/archive。目标同名或稿件内容变化会拒绝操作，保留原文件。
 
