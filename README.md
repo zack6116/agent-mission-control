@@ -20,6 +20,7 @@
   <a href="#你能得到什么">真实能力</a> ·
   <a href="#底层工作机制">底层机制</a> ·
   <a href="#3-步极速上手">3 步上手</a> ·
+  <a href="#三端原生插件orca--obsidian--chrome">三端插件</a> ·
   <a href="#权限数据隐私与使用边界">隐私与边界</a> ·
   <a href="#开源定位与-zack说ai-生态">开源与生态</a> ·
   <a href="#个人微信与开源交流群">交流群</a>
@@ -191,9 +192,23 @@ python3 server.py --config config.json --port 18880
 
 ---
 
+## 三端原生插件（Orca · Obsidian · Chrome）
+
+除了浏览器打开控制室大屏，本仓库内置了 **Orca / Obsidian / Chrome** 三端本地插件与伴生 Skill / MCP，全部遵循 **仅连本机回环（默认 `18879` Demo，一键切换 `8790` Local Default，自动将 `localhost` 归一化为 `127.0.0.1`）· 零云端上传 · 最小权限** 原则：
+
+| 终端 | 仓库入口 | 核心能力 |
+| --- | --- | --- |
+| **Orca 原生插件 + Skill / MCP** | [`integrations/orca-plugin/`](./integrations/orca-plugin/)<br>[`integrations/orca-skill-mcp/`](./integrations/orca-skill-mcp/) | 右侧边栏原生 Components 面板（待审精读与一键 `Accept`/`Archive`、产线探针、画廊与设置）、底部状态栏待审计数；伴生零依赖 stdio MCP Server（`amc_mcp.py`）与开源 Agent `SKILL.md` |
+| **Obsidian 桌面端插件** | [`integrations/obsidian-plugin/`](./integrations/obsidian-plugin/) | 右侧边栏原生审稿/探针卡片视图 ⇄ Live Stage `<iframe>` 流动拓扑一键切换、Ribbon 图标与状态栏计数；内含可读可审计的单文件 `main.js`，零读写用户笔记库 |
+| **Chrome / Chromium 扩展 (MV3)** | [`integrations/chrome-extension/`](./integrations/chrome-extension/) | 零构建原生 ESM，加载已解压目录即用；支持工具栏 Popup 速览审批、Side Panel 双模视图（原生卡片 ⇄ Live Stage）与 Service Worker 实时角标（`N` / 空 / `OFF`） |
+
+> 完整安装步骤、端口切换、离线排障与本地安全边界详见中文手册：[**`integrations/README.md`**](./integrations/README.md)。
+
+---
+
 ## 权限、数据、隐私与使用边界
 
-- **仅限本机回环**：服务强制绑定 `127.0.0.1`，开启 `Host` 与 `Origin` 校验及严格 CSP（`frame-ancestors 'none'`）。无多用户账户隔离，**仅在可信单用户机器运行，切勿端口转发或暴露至公网**。
+- **仅限本机回环**：服务强制绑定 `127.0.0.1`，开启严格 `Host` 校验、精确 `Origin` 白名单（仅放行同源、`app://obsidian.md` 与精确 51 字符的 `chrome-extension://<32位a-p>`，绝不使用 `*`）及受控本地容器 CSP（`frame-ancestors 'self' chrome-extension: app:`）。无多用户账户隔离，**仅在可信单用户机器运行，切勿端口转发或暴露至公网**。
 - **零上传、零遥测**：无任何外部网络请求、无统计埋点、无内置大模型调用；仓库不内置任何私钥、Token 或第三方付费 API 凭据。
 - **个人数据严格隔离**：`.gitignore` 采用白名单机制，个人 `config.json`、`inbox/`、`gallery/` 默认全部忽略，避免隐私数据意外进入 Git 历史。
 - **文件读写安全边界**：
@@ -206,9 +221,11 @@ python3 server.py --config config.json --port 18880
 
 ```text
 agent-mission-control/
-├── server.py            # 201 行零依赖 Python 本地服务、三类探针与原子审批接口
+├── server.py            # 零依赖 Python 本地服务、三类探针、轻量汇总与原子审批接口
 ├── index.html           # 171 行单文件暗色控制室前端（流动泳道、抽屉、收件箱、画廊灯箱）
 ├── config.example.json  # 可复制修改的拓扑与探针配置模板
+├── integrations/        # Orca / Obsidian / Chrome 三端插件、Skill/MCP 与中文安装手册
+├── tests/               # server.py 与 stdio MCP 自动化测试套件
 ├── assets/readme/       # README 原生视觉横幅、实机/机制/扩展动画与二维码资产
 ├── CHANGELOG.md         # 版本变更记录
 └── LICENSE              # MIT 开源许可证
