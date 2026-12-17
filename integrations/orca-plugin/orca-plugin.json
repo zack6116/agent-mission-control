@@ -1,0 +1,86 @@
+{
+  "manifestVersion": 2,
+  "id": "agent-mission-control",
+  "name": "Agent Mission Control",
+  "version": "0.1.0",
+  "description": "Local mission control panel and status monitor for Agent Mission Control.",
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.276"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "mission-control",
+        "title": "Mission Control",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "amc-status",
+        "text": "AMC · --",
+        "icon": "gauge",
+        "tone": "neutral",
+        "tooltip": "Agent Mission Control — click to refresh",
+        "command": "amc.refresh"
+      }
+    ],
+    "commands": [
+      {
+        "id": "amc.refresh",
+        "title": "Mission Control: Refresh Status"
+      },
+      {
+        "id": "amc.useDemo",
+        "title": "Mission Control: Connect to Demo (18879)"
+      },
+      {
+        "id": "amc.useLocal",
+        "title": "Mission Control: Connect to Local Default (8790)"
+      }
+    ],
+    "settings": [
+      {
+        "key": "baseUrl",
+        "title": "Mission Control URL",
+        "description": "Loopback address of your local Agent Mission Control server (http://127.0.0.1:<port> or http://localhost:<port>).",
+        "type": "string",
+        "default": "http://127.0.0.1:18879",
+        "placeholder": "http://127.0.0.1:18879"
+      },
+      {
+        "key": "pollIntervalSec",
+        "title": "Poll Interval (seconds)",
+        "description": "How often the worker refreshes pending review counts for the status bar.",
+        "type": "integer",
+        "default": 15,
+        "minimum": 5,
+        "maximum": 300
+      },
+      {
+        "key": "notifyOnPending",
+        "title": "Notify on New Pending Reviews",
+        "description": "Show a desktop notification when new review drafts arrive.",
+        "type": "boolean",
+        "default": false
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ]
+}

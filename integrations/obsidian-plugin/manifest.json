@@ -1,0 +1,9 @@
+{
+  "id": "agent-mission-control",
+  "name": "Agent Mission Control",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Local mission control view, probe monitor, and review inbox for Agent Mission Control.",
+  "author": "Agent Mission Control Contributors",
+  "isDesktopOnly": true
+}

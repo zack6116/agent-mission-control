@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Mission Control · Side Panel</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="title-row">
+        <span class="dot" id="status-dot"></span>
+        <h1 id="studio-name">Agent Mission Control</h1>
+        <span class="pill" id="mode-pill">SYNC</span>
+        <span class="pill" id="pending-pill">0 待审</span>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" id="mode-toggle-btn">Live Stage</button>
+        <button class="btn" id="refresh-btn">↻ 刷新</button>
+        <button class="btn" id="open-tab-btn">完整大屏</button>
+      </div>
+    </header>
+
+    <section class="config-bar">
+      <div class="presets">
+        <button class="btn small" id="preset-demo">18879 (Demo)</button>
+        <button class="btn small" id="preset-local">8790 (Local Default)</button>
+      </div>
+      <form class="url-form" id="url-form">
+        <input id="url-input" type="text" placeholder="http://127.0.0.1:18879" aria-label="本机地址" />
+        <button class="btn small" type="submit">连接</button>
+      </form>
+      <div class="error-line" id="error-line"></div>
+    </section>
+
+    <nav class="tabs" id="native-tabs">
+      <button class="tab active" data-tab="reviews">待审收件箱</button>
+      <button class="tab" data-tab="probes">产线探针</button>
+      <button class="tab" data-tab="gallery">作品画廊</button>
+    </nav>
+
+    <main id="workspace"></main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

@@ -48,7 +48,7 @@ def probe(node):
             ok = any(Path(n.strip()).name == node["process"] for n in names.splitlines())
         elif "http" in node:
             url = urlsplit(node["http"])
-            if url.scheme != "http" or url.hostname != HOST or url.path == "/state":
+            if url.scheme != "http" or url.hostname != HOST or url.path in ("/state", "/api/summary"):
                 return "Invalid"
             conn = http.client.HTTPConnection(HOST, url.port or 80, timeout=1)
             try:
@@ -128,6 +128,42 @@ def decide(action, ident):
     raise ValueError
 
 
+def scan_names(folder, extensions, limit):
+    names = []
+    for name in sorted(os.listdir(folder)):
+        if name.startswith(".") or Path(name).suffix.lower() not in extensions:
+            continue
+        try:
+            info = os.stat(name, dir_fd=folder, follow_symlinks=False)
+            if stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_size <= limit:
+                names.append(name)
+        except OSError:
+            continue
+    return names
+
+
+def trusted_origin(origin):
+    if not origin:
+        return False
+    if origin in ("http://" + address, "app://obsidian.md"):
+        return True
+    return (origin.startswith("chrome-extension://") and len(origin) == 51
+            and all("a" <= c <= "p" for c in origin[19:]))
+
+
+def summary():
+    with LOCK:
+        if demo:
+            titles = list(DEMO.keys())
+            image_count = len(ART)
+        else:
+            titles = [n[:-3] for n in scan_names(inbox, {".md"}, 262144)]
+            image_count = len(scan_names(gallery, IMAGES, 8388608))
+        return dict(studio=cfg["studio"], demo=demo, core_count=len(cfg["core"]),
+                    lane_count=len(cfg["lanes"]), pending_reviews=len(titles),
+                    review_titles=titles, image_count=image_count)
+
+
 def state():
     core = list(map(describe, cfg["core"]))
     lanes = [dict(name=row["name"], steps=list(map(describe, row["steps"])))
@@ -144,13 +180,26 @@ class Handler(BaseHTTPRequestHandler):
 
     def reply(self, data, mime="application/json", code=200):
         self.send_response(code)
-        self.send_header("Content-Type", mime)
-        self.send_header("Content-Length", str(len(data)))
+        if code != 204:
+            self.send_header("Content-Type", mime)
+            self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'")
+        self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'self' chrome-extension: app:")
+        origin = self.headers.get("Origin")
+        if origin and origin != "http://" + address and trusted_origin(origin):
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Vary", "Origin")
         self.end_headers()
-        self.wfile.write(data)
+        if data:
+            self.wfile.write(data)
+
+    def do_OPTIONS(self):
+        if self.headers.get("Host") != address or not trusted_origin(self.headers.get("Origin")):
+            return self.send_error(403)
+        self.reply(b"", code=204)
 
     def do_GET(self):
         if self.headers.get("Host") != address:
@@ -159,6 +208,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply((ROOT / "index.html").read_bytes(), "text/html; charset=utf-8")
         if self.path == "/state":
             return self.reply(json.dumps(state()).encode())
+        if self.path == "/api/summary":
+            return self.reply(json.dumps(summary()).encode())
         if not demo and self.path.startswith("/image/"):
             for name, data in collect(gallery, IMAGES, 8388608):
                 if self.path == "/image/" + os.fsencode(name).hex():
@@ -167,7 +218,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if (self.headers.get("Host") != address or
-                self.headers.get("Origin") != "http://" + address or
+                not trusted_origin(self.headers.get("Origin")) or
                 self.path not in ("/accept", "/archive")):
             return self.send_error(403)
         try:

@@ -1,0 +1,16 @@
+{
+  "name": "obsidian-agent-mission-control",
+  "version": "0.1.0",
+  "description": "Obsidian desktop plugin for Agent Mission Control",
+  "private": true,
+  "scripts": {
+    "build": "node esbuild.config.mjs production",
+    "dev": "node esbuild.config.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "obsidian": "^1.8.0",
+    "typescript": "^5.7.0"
+  }
+}

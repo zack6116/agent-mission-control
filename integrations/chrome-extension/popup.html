@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent Mission Control</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot" id="status-dot"></span>
+        <strong id="studio-name">Agent Mission Control</strong>
+        <span class="pill" id="mode-pill">SYNC</span>
+      </div>
+      <button class="btn icon-btn" id="refresh-btn" title="刷新">↻</button>
+    </header>
+
+    <section class="meta-bar">
+      <span id="meta-summary">连接中…</span>
+      <span id="meta-url" class="mono"></span>
+    </section>
+
+    <section class="quick-actions">
+      <button class="btn primary" id="open-sidepanel-btn">打开 Side Panel</button>
+      <button class="btn" id="open-tab-btn">完整大屏</button>
+    </section>
+
+    <main id="content"></main>
+
+    <footer class="settings">
+      <div class="preset-row">
+        <button class="btn small" id="preset-demo">18879 (Demo)</button>
+        <button class="btn small" id="preset-local">8790 (Local Default)</button>
+      </div>
+      <form class="url-form" id="url-form">
+        <input id="url-input" type="text" placeholder="http://127.0.0.1:18879" aria-label="本机地址" />
+        <button class="btn small" type="submit">应用</button>
+      </form>
+      <div class="hint" id="url-error"></div>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -19,3 +19,11 @@ assets/readme/*
 !/assets/readme/architecture-loop.gif
 !/assets/readme/multi-industry-lines.gif
 !/assets/readme/wechat-zack6116-qr.png
+!/tests/
+!/tests/**
+!/integrations/
+!/integrations/**
+node_modules/
+.orca/
+__pycache__/
+*.pyc
