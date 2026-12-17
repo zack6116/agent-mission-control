@@ -14,3 +14,8 @@ assets/*
 assets/readme/*
 !/assets/readme/demo-desktop.png
 !/assets/readme/demo-topo.png
+!/assets/readme/hero-banner.svg
+!/assets/readme/demo-workflow.gif
+!/assets/readme/architecture-loop.gif
+!/assets/readme/multi-industry-lines.gif
+!/assets/readme/wechat-zack6116-qr.png

@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Agent Mission Control — 多角色 Agent 产线的本地工程控制室</title>
+  <desc id="hero-desc">暗色工程控制室横幅：左侧展示 Agent Mission Control 项目名称、定位与零依赖本地优先特性；右侧呈现核心角色、三条流动泳道、Artifact Hub 与人工签字闸门的实时拓扑结构。</desc>
+
+  <defs>
+    <pattern id="dot-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#28354e" opacity="0.7"/>
+    </pattern>
+    <radialGradient id="top-glow" cx="58%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#1d355b" stop-opacity="0.65"/>
+      <stop offset="65%" stop-color="#0c111e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="card-cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#172a42"/>
+      <stop offset="100%" stop-color="#101727"/>
+    </linearGradient>
+    <linearGradient id="card-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#221d3d"/>
+      <stop offset="100%" stop-color="#101727"/>
+    </linearGradient>
+    <linearGradient id="card-mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112f30"/>
+      <stop offset="100%" stop-color="#101727"/>
+    </linearGradient>
+    <linearGradient id="card-amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d231b"/>
+      <stop offset="100%" stop-color="#101727"/>
+    </linearGradient>
+    <clipPath id="frame-clip">
+      <rect x="0" y="0" width="1200" height="360" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Dark Mission Control Frame -->
+  <g clip-path="url(#frame-clip)">
+    <rect width="1200" height="360" fill="#080c15"/>
+    <rect x="14" y="14" width="1172" height="332" rx="16" fill="#0c111e" stroke="#222e46" stroke-width="1.2"/>
+    <rect x="14" y="14" width="1172" height="332" rx="16" fill="url(#dot-grid)"/>
+    <rect x="14" y="14" width="1172" height="332" rx="16" fill="url(#top-glow)"/>
+  </g>
+
+  <!-- Top Telemetry Bar -->
+  <g id="telemetry-bar" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <circle cx="54" cy="48" r="4.5" fill="#52efc4"/>
+    <circle cx="54" cy="48" r="9" fill="#52efc4" opacity="0.18"/>
+    <text x="72" y="54" font-size="16" font-weight="700" letter-spacing="1.4" fill="#93a1bb">MISSION CONTROL</text>
+    <rect x="256" y="34" width="146" height="26" rx="13" fill="#112f30" stroke="#235b52" stroke-width="1"/>
+    <text x="329" y="52" font-size="14" font-weight="700" text-anchor="middle" fill="#52efc4">LOCAL-FIRST</text>
+
+    <text x="1150" y="53" font-size="15" text-anchor="end" fill="#7c8da9">3 LANES · HUMAN GATE · 0 DEPS</text>
+    <line x1="46" y1="74" x2="1154" y2="74" stroke="#1e2940" stroke-width="1"/>
+  </g>
+
+  <!-- Left Column: Project Identity & Value -->
+  <g id="title-block" transform="translate(52 104)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', sans-serif">
+    <text x="0" y="42" font-size="52" font-weight="800" letter-spacing="-1.2" fill="#edf2ff">Agent Mission Control</text>
+    <text x="0" y="88" font-size="24" font-weight="600" fill="#c7d5f0">多角色 Agent 产线的本地工程控制室</text>
+    <text x="0" y="124" font-size="19" fill="#93a1bb">把后台 Agent 拓扑、状态探针、人工审批闸门与作品画廊</text>
+    <text x="0" y="152" font-size="19" fill="#93a1bb">收进一张零依赖本地面板，人做调度与签字，不跟 Agent 抢活</text>
+
+    <!-- Bottom Metadata Pills -->
+    <g transform="translate(0 182)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">
+      <rect x="0" y="0" width="140" height="34" rx="9" fill="#101727" stroke="#26334d" stroke-width="1.1"/>
+      <text x="70" y="22" text-anchor="middle" fill="#60caff">Python 3.9+</text>
+
+      <rect x="152" y="0" width="126" height="34" rx="9" fill="#101727" stroke="#26334d" stroke-width="1.1"/>
+      <text x="215" y="22" text-anchor="middle" fill="#ad90ff">Single-File</text>
+
+      <rect x="290" y="0" width="144" height="34" rx="9" fill="#101727" stroke="#26334d" stroke-width="1.1"/>
+      <text x="362" y="22" text-anchor="middle" fill="#52efc4">127.0.0.1 Only</text>
+
+      <rect x="446" y="0" width="76" height="34" rx="9" fill="#101727" stroke="#26334d" stroke-width="1.1"/>
+      <text x="484" y="22" text-anchor="middle" fill="#ffb670">MIT</text>
+    </g>
+  </g>
+
+  <!-- Right Column: Native AMC Swimlane & Human Gate Schematic -->
+  <g id="topology-schematic" transform="translate(658 94)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif">
+    <!-- Subtle Stage Panel -->
+    <rect x="0" y="0" width="496" height="226" rx="14" fill="#090e1a" stroke="#23304a" stroke-width="1.2"/>
+
+    <!-- Core to Lane 01 Vertical Dashed Conduits -->
+    <path d="M 86 58 C 86 76, 140 76, 140 93" fill="none" stroke="#60caff" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.85"/>
+    <path d="M 248 58 C 248 76, 240 76, 240 93" fill="none" stroke="#ad90ff" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.85"/>
+    <path d="M 410 58 C 410 76, 336 76, 336 93" fill="none" stroke="#52efc4" stroke-width="1.6" stroke-dasharray="4 4" opacity="0.85"/>
+
+    <!-- Core Agent Row -->
+    <g transform="translate(18 16)">
+      <rect x="0" y="0" width="136" height="42" rx="10" fill="url(#card-cyan)" stroke="#38688c" stroke-width="1.2"/>
+      <text x="14" y="27" font-size="18" fill="#60caff">✧</text>
+      <text x="38" y="27" font-size="16" font-weight="600" fill="#edf2ff">统筹调度</text>
+      <circle cx="122" cy="21" r="3.2" fill="#60caff"/>
+
+      <rect x="162" y="0" width="136" height="42" rx="10" fill="url(#card-violet)" stroke="#5b4c8f" stroke-width="1.2"/>
+      <text x="176" y="27" font-size="18" fill="#ad90ff">◇</text>
+      <text x="200" y="27" font-size="16" font-weight="600" fill="#edf2ff">服务架构</text>
+      <circle cx="284" cy="21" r="3.2" fill="#ad90ff"/>
+
+      <rect x="324" y="0" width="136" height="42" rx="10" fill="url(#card-mint)" stroke="#2c6f62" stroke-width="1.2"/>
+      <text x="338" y="27" font-size="18" fill="#52efc4">✦</text>
+      <text x="362" y="27" font-size="16" font-weight="600" fill="#edf2ff">视觉设计</text>
+      <circle cx="446" cy="21" r="3.2" fill="#52efc4"/>
+    </g>
+
+    <!-- Lane 01 -->
+    <g transform="translate(18 93)">
+      <rect x="0" y="0" width="360" height="38" rx="9" fill="#101829" stroke="#1e2a42" stroke-width="1"/>
+      <text x="12" y="24" font-size="14" font-weight="700" fill="#60caff">LINE 01</text>
+      <rect x="82" y="6" width="76" height="26" rx="7" fill="#132136" stroke="#2d4c70" stroke-width="1"/>
+      <text x="120" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Script</text>
+      <line x1="158" y1="19" x2="180" y2="19" stroke="#60caff" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="180" y="6" width="84" height="26" rx="7" fill="#132136" stroke="#2d4c70" stroke-width="1"/>
+      <text x="222" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Motion</text>
+      <line x1="264" y1="19" x2="286" y2="19" stroke="#60caff" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="286" y="6" width="64" height="26" rx="7" fill="#132136" stroke="#2d4c70" stroke-width="1"/>
+      <text x="318" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Edit</text>
+    </g>
+
+    <!-- Lane 02 -->
+    <g transform="translate(18 137)">
+      <rect x="0" y="0" width="360" height="38" rx="9" fill="#101829" stroke="#1e2a42" stroke-width="1"/>
+      <text x="12" y="24" font-size="14" font-weight="700" fill="#ad90ff">LINE 02</text>
+      <rect x="82" y="6" width="76" height="26" rx="7" fill="#1c1933" stroke="#473c74" stroke-width="1"/>
+      <text x="120" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Topics</text>
+      <line x1="158" y1="19" x2="180" y2="19" stroke="#ad90ff" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="180" y="6" width="84" height="26" rx="7" fill="#1c1933" stroke="#473c74" stroke-width="1"/>
+      <text x="222" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Writing</text>
+      <line x1="264" y1="19" x2="286" y2="19" stroke="#ad90ff" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="286" y="6" width="64" height="26" rx="7" fill="#1c1933" stroke="#473c74" stroke-width="1"/>
+      <text x="318" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Gate</text>
+    </g>
+
+    <!-- Lane 03 -->
+    <g transform="translate(18 181)">
+      <rect x="0" y="0" width="360" height="38" rx="9" fill="#101829" stroke="#1e2a42" stroke-width="1"/>
+      <text x="12" y="24" font-size="14" font-weight="700" fill="#52efc4">LINE 03</text>
+      <rect x="82" y="6" width="76" height="26" rx="7" fill="#10292a" stroke="#245d54" stroke-width="1"/>
+      <text x="120" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Signals</text>
+      <line x1="158" y1="19" x2="180" y2="19" stroke="#52efc4" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="180" y="6" width="84" height="26" rx="7" fill="#10292a" stroke="#245d54" stroke-width="1"/>
+      <text x="222" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Analysis</text>
+      <line x1="264" y1="19" x2="286" y2="19" stroke="#52efc4" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <rect x="286" y="6" width="64" height="26" rx="7" fill="#10292a" stroke="#245d54" stroke-width="1"/>
+      <text x="318" y="24" font-size="14" text-anchor="middle" fill="#edf2ff">Skill</text>
+    </g>
+
+    <!-- Converging Conduits to Hub (clean 32px channel) -->
+    <path d="M 378 112 C 396 112, 396 144, 412 144" fill="none" stroke="#60caff" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M 378 156 L 412 156" fill="none" stroke="#ad90ff" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M 378 200 C 396 200, 396 168, 412 168" fill="none" stroke="#52efc4" stroke-width="1.6" stroke-dasharray="4 4"/>
+
+    <!-- Glowing Signal Particles -->
+    <circle cx="112" cy="75" r="3.2" fill="#60caff"/>
+    <circle cx="244" cy="75" r="3.2" fill="#ad90ff"/>
+    <circle cx="372" cy="75" r="3.2" fill="#52efc4"/>
+    <circle cx="395" cy="126" r="3.2" fill="#60caff"/>
+    <circle cx="395" cy="156" r="3.2" fill="#ad90ff"/>
+    <circle cx="395" cy="186" r="3.2" fill="#52efc4"/>
+
+    <!-- Right-side Artifact Hub & Gate -->
+    <g transform="translate(412 100)">
+      <rect x="0" y="0" width="68" height="114" rx="12" fill="url(#card-amber)" stroke="#785838" stroke-width="1.3"/>
+      <text x="34" y="34" font-size="22" text-anchor="middle" fill="#ffb670">⬡</text>
+      <text x="34" y="60" font-size="15" font-weight="700" text-anchor="middle" fill="#edf2ff">Hub</text>
+      <line x1="12" y1="72" x2="56" y2="72" stroke="#3a322c" stroke-width="1"/>
+      <rect x="8" y="80" width="52" height="24" rx="6" fill="#12332f" stroke="#236657" stroke-width="1"/>
+      <text x="34" y="97" font-size="13" font-weight="700" text-anchor="middle" fill="#52efc4">签字</text>
+    </g>
+  </g>
+</svg>
