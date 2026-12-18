@@ -27,6 +27,11 @@
   <a href="#个人微信与开源交流群">交流群</a>
 </p>
 
+> **🤖 丢给 AI，5 分钟一键上手与按行业二创（[START.md](START.md)）** — 复制下面这句发给 Codex / Claude Code / Orca / Cursor，即可自动完成本地体验、插件挂载或按你的行业复制一套数字员工产线：
+> ```text
+> 请先阅读 https://raw.githubusercontent.com/zack6116/agent-mission-control/main/START.md ，先帮我用零依赖 Demo 模式在本地跑起来并验证签字审批，再带我按我的行业复制一套脱敏数字员工产线。
+> ```
+
 ---
 
 ## 实机交互演示
